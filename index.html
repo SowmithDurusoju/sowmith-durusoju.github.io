@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sowmith Durusoju | AI/ML &bull; MLOps &bull; LLMOps &bull; AI Infrastructure</title>
+  <meta name="description" content="Personal engineering archive and portfolio of Sowmith Durusoju, Associate Engineer at OpenText specializing in AI/ML, MLOps, LLMOps, and AI Infrastructure.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cinzel (Refined Serif Heading), Inter (Technical Body), JetBrains Mono (Code/Metadata) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Cinzel', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            vault: {
+              950: '#05070a',
+              900: '#080c14',
+              850: '#0d131f',
+              800: '#131b2b',
+              700: '#1d273c',
+              600: '#2c3954'
+            },
+            parchment: {
+              50: '#fbf9f4',
+              100: '#f4ece1',
+              200: '#e8dcce',
+              light: '#f5efe4',
+              DEFAULT: '#e6dfd1',
+              dim: '#9d9688',
+              muted: '#766f62'
+            },
+            bronze: {
+              300: '#e4b988',
+              400: '#d4a373',
+              500: '#c89558',
+              600: '#a8783d'
+            },
+            techBlue: {
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8'
+            },
+            techCyan: {
+              300: '#67e8f9',
+              400: '#22d3ee',
+              500: '#06b6d4'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #05070a;
+      color: #e6dfd1;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #05070a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1d273c;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #c89558;
+    }
+
+    /* Blueprint Fine-Line Texture */
+    .blueprint-grid {
+      background-size: 36px 36px;
+      background-image: 
+        linear-gradient(to right, rgba(44, 57, 84, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(44, 57, 84, 0.12) 1px, transparent 1px);
+    }
+
+    /* Subtle Paper Noise */
+    .paper-noise {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.025'/%3E%3C/svg%3E");
+    }
+
+    /* Archival Stamp */
+    .archive-stamp {
+      border: 1px dashed rgba(212, 163, 115, 0.6);
+      color: #d4a373;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 3px 10px;
+      font-size: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      display: inline-block;
+    }
+
+    /* Animated focal travel on horizontal timeline */
+    @keyframes timelinePoint {
+      0% { left: 0%; opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { left: 100%; opacity: 0; }
+    }
+
+    .timeline-traveler {
+      position: absolute;
+      top: -3px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22d3ee;
+      box-shadow: 0 0 10px 2px rgba(34, 211, 238, 0.7);
+      animation: timelinePoint 6.5s linear infinite;
+    }
+
+    .archival-border {
+      border: 1px solid rgba(212, 163, 115, 0.15);
+    }
+    .archival-border-highlight {
+      border: 1px solid rgba(212, 163, 115, 0.35);
+    }
+  </style>
+</head>
+<body class="selection:bg-bronze-500 selection:text-vault-950 font-sans antialiased relative">
+
+  <!-- Ambient Blueprint Grid & Glow Overlays -->
+  <div class="fixed inset-0 blueprint-grid pointer-events-none z-0"></div>
+  <div class="fixed inset-0 paper-noise pointer-events-none z-0"></div>
+  <div class="fixed top-0 inset-x-0 h-[500px] bg-gradient-to-b from-techBlue-700/10 via-transparent to-transparent pointer-events-none z-0"></div>
+
+  <!-- FLOATING MINIMAL NAVIGATION -->
+  <header class="fixed top-3 inset-x-0 z-50 flex justify-center px-3 pointer-events-none">
+    <nav class="pointer-events-auto bg-vault-900/90 backdrop-blur-md border border-vault-700/80 shadow-2xl rounded-full px-3 py-1.5 flex items-center gap-1 sm:gap-2 text-[11px] sm:text-xs font-mono">
+      <a href="#hero" class="flex items-center gap-1.5 pl-2 pr-2.5 py-1 rounded-full text-parchment hover:text-bronze-400 font-serif font-bold transition">
+        <span class="w-4 h-4 rounded-full border border-bronze-400/60 bg-vault-850 flex items-center justify-center text-[9px] text-bronze-400">§</span>
+        <span class="tracking-wider">SD</span>
+      </a>
+
+      <div class="h-3 w-px bg-vault-700 mx-0.5"></div>
+
+      <a href="#chronicle" class="px-2.5 py-1 text-parchment-dim hover:text-parchment transition">JOURNEY</a>
+      <a href="#artifacts" class="px-2.5 py-1 text-parchment-dim hover:text-parchment transition">PROJECTS</a>
+      <a href="#techmap" class="px-2.5 py-1 text-parchment-dim hover:text-parchment transition hidden sm:inline">SKILLS</a>
+      <a href="#forge" class="px-2.5 py-1 text-parchment-dim hover:text-parchment transition hidden md:inline">FORGE</a>
+      <a href="#writings" class="px-2.5 py-1 text-parchment-dim hover:text-emerald-400 transition">WRITINGS</a>
+      <a href="#certifications" class="px-2.5 py-1 text-parchment-dim hover:text-techBlue-300 transition hidden lg:inline">CERTIFICATION</a>
+      <a href="#current-era" class="px-2.5 py-1 text-parchment-dim hover:text-bronze-300 transition hidden sm:inline">OPENTEXT</a>
+
+      <a href="#contact" class="ml-1 px-3 py-1 rounded-full bg-bronze-500/20 border border-bronze-400/40 text-bronze-300 hover:bg-bronze-500 hover:text-vault-950 font-bold transition">
+        CONTACT
+      </a>
+    </nav>
+  </header>
+
+  <main class="relative z-10">
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative min-h-screen pt-28 pb-16 flex flex-col justify-center items-center px-4 sm:px-6 text-center max-w-5xl mx-auto">
+      
+      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-5">
+        <div class="archive-stamp">TECHNICAL ARCHIVE &bull; ENTRY 2026</div>
+        <div class="px-3 py-1 rounded-full bg-vault-850 border border-vault-700 text-techCyan-400 text-[11px] font-mono">
+          OPENTEXT &bull; ASSOCIATE ENGINEER
+        </div>
+      </div>
+
+      <h1 class="font-serif text-4xl sm:text-7xl lg:text-8xl font-black tracking-tight text-parchment uppercase leading-none mb-3">
+        Sowmith Durusoju
+      </h1>
+
+      <!-- Architectural Subtitle -->
+      <div class="flex flex-wrap justify-center items-center gap-2 sm:gap-3 text-xs sm:text-sm font-mono text-techCyan-300 tracking-wider mb-5">
+        <span>AI/ML</span>
+        <span class="text-bronze-500">&bull;</span>
+        <span>MLOps</span>
+        <span class="text-bronze-500">&bull;</span>
+        <span>LLMOps</span>
+        <span class="text-bronze-500">&bull;</span>
+        <span class="text-techCyan-300">AI Infrastructure</span>
+      </div>
+
+      <!-- Grounded Hero Statement -->
+      <p class="font-serif text-lg sm:text-2xl text-parchment-100 max-w-2xl font-normal leading-relaxed mb-4">
+        “Exploring intelligent systems from first principles to production scale.”
+      </p>
+
+      <!-- Concise Professional Scope -->
+      <p class="text-xs sm:text-sm text-parchment-dim max-w-2xl font-sans leading-relaxed mb-8">
+        Associate Engineer at <strong class="text-parchment font-medium">OpenText</strong> focused on building production-ready AI systems, LLM applications, RAG pipelines, MLOps workflows, and scalable inference infrastructure.
+      </p>
+
+      <!-- HORIZONTAL TIMELINE -->
+      <div class="w-full max-w-3xl px-2 py-4 mb-8">
+        <div class="relative w-full">
+          <div class="h-0.5 w-full bg-vault-700/80 relative">
+            <div class="timeline-traveler"></div>
+          </div>
+
+          <div class="grid grid-cols-5 pt-3 text-center">
+            <a href="#era-foundations" class="group flex flex-col items-center">
+              <span class="w-2 h-2 rounded-full bg-vault-800 border border-bronze-400/50 group-hover:bg-bronze-400 transition"></span>
+              <span class="mt-2 text-[9px] sm:text-[11px] font-mono text-parchment-dim group-hover:text-parchment transition">FOUNDATIONS</span>
+            </a>
+            <a href="#era-cloud" class="group flex flex-col items-center">
+              <span class="w-2 h-2 rounded-full bg-vault-800 border border-techBlue-400/50 group-hover:bg-techBlue-400 transition"></span>
+              <span class="mt-2 text-[9px] sm:text-[11px] font-mono text-parchment-dim group-hover:text-techBlue-400 transition">INFRASTRUCTURE</span>
+            </a>
+            <a href="#era-ai" class="group flex flex-col items-center">
+              <span class="w-2 h-2 rounded-full bg-vault-800 border border-indigo-400/50 group-hover:bg-indigo-400 transition"></span>
+              <span class="mt-2 text-[9px] sm:text-[11px] font-mono text-parchment-dim group-hover:text-indigo-300 transition">AI / ML</span>
+            </a>
+            <a href="#era-llms" class="group flex flex-col items-center">
+              <span class="w-2 h-2 rounded-full bg-vault-800 border border-purple-400/50 group-hover:bg-purple-400 transition"></span>
+              <span class="mt-2 text-[9px] sm:text-[11px] font-mono text-parchment-dim group-hover:text-purple-300 transition">LLMs</span>
+            </a>
+            <a href="#era-llmops" class="group flex flex-col items-center">
+              <span class="w-2 h-2 rounded-full bg-vault-800 border border-techCyan-400/50 group-hover:bg-techCyan-400 transition"></span>
+              <span class="mt-2 text-[9px] sm:text-[11px] font-mono text-techCyan-400 font-bold group-hover:text-techCyan-300 transition">LLMOps</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a href="#artifacts" class="px-6 py-2.5 rounded-lg bg-bronze-500 hover:bg-bronze-400 text-vault-950 font-serif font-bold text-xs tracking-wider uppercase transition shadow-lg shadow-bronze-500/20 flex items-center gap-2">
+          <span>EXPLORE PROJECTS</span>
+          <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
+        </a>
+
+        <a href="#writings" class="px-6 py-2.5 rounded-lg bg-vault-850 hover:bg-vault-800 archival-border text-parchment font-serif font-bold text-xs tracking-wider uppercase transition flex items-center gap-2">
+          <span>TECHNICAL WRITINGS</span>
+          <i data-lucide="book-open" class="w-3.5 h-3.5 text-emerald-400"></i>
+        </a>
+
+        <a href="https://www.linkedin.com/in/sowmith-durusoju-50487b227/" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 rounded-lg bg-vault-850 hover:bg-vault-800 archival-border text-parchment hover:text-techBlue-400 transition" title="LinkedIn Profile">
+          <i data-lucide="linkedin" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+    </section>
+
+    <section id="chronicle" class="py-20 px-4 sm:px-6 max-w-5xl mx-auto border-t border-vault-700/60">
+      
+      <div class="text-center max-w-xl mx-auto mb-14">
+        <div class="archive-stamp mb-2">SYSTEM GENESIS</div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-black text-parchment uppercase tracking-tight">
+          THE CHRONICLE OF AN ENGINEER
+        </h2>
+        <p class="text-xs sm:text-sm text-parchment-dim font-mono mt-2">
+          Documenting the evolution across computing, systems, and machine intelligence.
+        </p>
+      </div>
+
+      <div class="space-y-10 relative before:absolute before:inset-0 before:left-4 md:before:left-1/2 before:w-0.5 before:bg-gradient-to-b before:from-bronze-500/20 before:via-techBlue-500/20 before:to-techCyan-500/20 before:-ml-px">
+
+        <!-- ERA I -->
+        <div id="era-foundations" class="relative flex flex-col md:flex-row items-center gap-6">
+          <div class="md:w-1/2 md:pr-8 text-left md:text-right">
+            <span class="font-mono text-xs text-bronze-400 tracking-wider uppercase">ERA I &bull; FOUNDATION</span>
+            <h3 class="font-serif text-xl font-bold text-parchment mt-0.5">Software &amp; Algorithmic Roots</h3>
+            <p class="text-xs text-parchment-dim mt-2 leading-relaxed">
+              Foundational grounding in systems programming, data structures, object-oriented architecture, and algorithmic complexity.
+            </p>
+            <div class="mt-3 flex flex-wrap gap-1.5 md:justify-end font-mono text-xs">
+              <span class="px-2 py-0.5 rounded bg-vault-850 archival-border text-parchment-200">Python</span>
+              <span class="px-2 py-0.5 rounded bg-vault-850 archival-border text-parchment-200">Java</span>
+              <span class="px-2 py-0.5 rounded bg-vault-850 archival-border text-parchment-200">Data Structures</span>
+              <span class="px-2 py-0.5 rounded bg-vault-850 archival-border text-parchment-200">Machine Learning</span>
+            </div>
+          </div>
+          <div class="w-7 h-7 rounded-full bg-vault-900 border border-bronze-400 flex items-center justify-center font-mono text-xs text-bronze-400 z-10">
+            I
+          </div>
+          <div class="md:w-1/2 md:pl-8">
+            <div class="p-4 rounded-xl bg-vault-850 archival-border font-mono text-xs text-parchment-dim">
+              <span class="text-bronze-400 block text-[10px] mb-1">FOUNDATIONAL FOCUS</span>
+              Deterministic software patterns and reproducible numerical methods before model abstraction.
+            </div>
+          </div>
+        </div>
+
+        <!-- ERA II -->
+        <div id="era-cloud" class="relative flex flex-col md:flex-row-reverse items-center gap-6">
+          <div class="md:w-1/2 md:pl-8 text-left">
+            <span class="font-mono text-xs text-techBlue-400 tracking-wider uppercase">ERA II &bull; CLOUD &amp; SYSTEMS</span>
+            <h3 class="font-serif text-xl font-bold text-parchment mt-0.5">AI Infrastructure &amp; Automation</h3>
+            <p class="text-xs text-parchment-dim mt-2 leading-relaxed">
+              Transitioning standalone scripts into containerized, autoscaling distributed fabrics. Automating cloud deployment with infrastructure as code.
+            </p>
+            <div class="mt-3 flex flex-wrap gap-1.5 font-mono text-xs">
+              <span class="px-2 py-0.5 rounded bg-vault-850 archival-border text-techBlue-300">Azure</span>
+              <span class="px-2 py-0.5 rounded bg-vault-850 archival-border text-techBlue-300">Docker</span>
+              <span class="px-2 py-0.5 rounded bg-vault-850 archival-border text-techBlue-300">Kubernetes</span>
+              <span class="px-2 py-0.5 rounded bg-vault-850 archival-border text-techBlue-300">Terraform</span>
+            </div>
+          </div>
+          <div class="w-7 h-7 rounded-full bg-vault-900 border border-techBlue-400 flex items-center justify-center font-mono text-xs text-techBlue-400 z-10">
+            II
+          </div>
+          <div class="md:w-1/2 md:pr-8">
+            <div class="p-4 rounded-xl bg-vault-850 border border-techBlue-500/20 font-mono text-xs text-parchment-dim">
+              <span class="text-techBlue-400 block text-[10px] mb-1">AUTOMATION LIFECYCLE</span>
+              Code &rarr; Containerization &rarr; Orchestration &rarr; Deterministic Infrastructure
+            </div>
+          </div>
+        </div>
+
+        <!-- ERA III -->
+        <div id="era-ai" class="relative flex flex-col md:flex-row items-center gap-6">
+          <div class="md:w-1/2 md:pr-8 text-left md:text-right">
+            <span class="font-mono text-xs text-indigo-400 tracking-wider uppercase">ERA III &bull; MACHINE LEARNING</span>
+            <h3 class="font-serif text-xl font-bold text-parchment mt-0.5">ML Engineering &amp; MLOps</h3>
+            <p class="text-xs text-parchment-dim mt-2 leading-relaxed">
+              Managing experiment runs, dataset versions, validation matrices, and model registries as reproducible engineering artifacts.
+            </p>
+            <div class="mt-3 flex flex-wrap gap-1.5 md:justify-end font-mono text-xs">
+              <span class="px-2 py-0.5 rounded bg-vault-850 archival-border text-indigo-300">PyTorch</span>
+              <span class="px-2 py-0.5 rounded bg-vault-850 archival-border text-indigo-300">Hugging Face</span>
+              <span class="px-2 py-0.5 rounded bg-vault-850 archival-border text-indigo-300">Azure ML</span>
+              <span class="px-2 py-0.5 rounded bg-vault-850 archival-border text-indigo-300">MLflow</span>
+              <span class="px-2 py-0.5 rounded bg-vault-850 archival-border text-indigo-300">DVC</span>
+            </div>
+          </div>
+          <div class="w-7 h-7 rounded-full bg-vault-900 border border-indigo-400 flex items-center justify-center font-mono text-xs text-indigo-400 z-10">
+            III
+          </div>
+          <div class="md:w-1/2 md:pl-8">
+            <div class="p-4 rounded-xl bg-vault-850 border border-indigo-500/20 font-mono text-xs text-parchment-dim">
+              <span class="text-indigo-400 block text-[10px] mb-1">MLOPS LOOP</span>
+              Data Versioning &rarr; Training &rarr; Metric Validation &rarr; Registry Promotion
+            </div>
+          </div>
+        </div>
+
+        <!-- ERA IV -->
+        <div id="era-llms" class="relative flex flex-col md:flex-row-reverse items-center gap-6">
+          <div class="md:w-1/2 md:pl-8 text-left">
+            <span class="font-mono text-xs text-purple-400 tracking-wider uppercase">ERA IV &bull; GENERATIVE AI</span>
+            <h3 class="font-serif text-xl font-bold text-parchment mt-0.5">LLMs &amp; Reasoning Alignment</h3>
+            <p class="text-xs text-parchment-dim mt-2 leading-relaxed">
+              Fine-tuning and alignment of foundation models via SFT, DPO, and GRPO (Group Relative Policy Optimization) for complex reasoning tasks.
+            </p>
+            <div class="mt-3 flex flex-wrap gap-1.5 font-mono text-xs">
+              <span class="px-2 py-0.5 rounded bg-vault-850 archival-border text-purple-300">Transformers</span>
+              <span class="px-2 py-0.5 rounded bg-vault-850 archival-border text-purple-300">GRPO</span>
+              <span class="px-2 py-0.5 rounded bg-vault-850 archival-border text-purple-300">DPO</span>
+              <span class="px-2 py-0.5 rounded bg-vault-850 archival-border text-purple-300">RAG</span>
+              <span class="px-2 py-0.5 rounded bg-vault-850 archival-border text-purple-300">LangGraph</span>
+            </div>
+          </div>
+          <div class="w-7 h-7 rounded-full bg-vault-900 border border-purple-400 flex items-center justify-center font-mono text-xs text-purple-400 z-10">
+            IV
+          </div>
+          <div class="md:w-1/2 md:pr-8">
+            <div class="p-4 rounded-xl bg-vault-850 border border-purple-500/20 font-mono text-xs text-parchment-dim">
+              <span class="text-purple-400 block text-[10px] mb-1">ALIGNMENT FLOW</span>
+              Base Weights &rarr; Rule/Math Reward Functions &rarr; GRPO Rollouts &rarr; Specialized Reasoning
+            </div>
+          </div>
+        </div>
+
+        <!-- ERA V -->
+        <div id="era-llmops" class="relative flex flex-col md:flex-row items-center gap-6">
+          <div class="md:w-1/2 md:pr-8 text-left md:text-right">
+            <span class="font-mono text-xs text-techCyan-400 tracking-wider uppercase font-bold">ERA V &bull; PRODUCTION LLMOPS</span>
+            <h3 class="font-serif text-2xl font-black text-parchment mt-0.5">High-Throughput Serving &amp; Telemetry</h3>
+            <p class="text-xs text-parchment-dim mt-2 leading-relaxed">
+              Managing PagedAttention, KV-cache sharing, continuous batching, disaggregated inference (llm-d), and production tracing.
+            </p>
+            <div class="mt-3 flex flex-wrap gap-1.5 md:justify-end font-mono text-xs">
+              <span class="px-2 py-0.5 rounded bg-vault-850 border border-techCyan-400/40 text-techCyan-300 font-bold">vLLM</span>
+              <span class="px-2 py-0.5 rounded bg-vault-850 border border-techCyan-400/40 text-techCyan-300">SGLang</span>
+              <span class="px-2 py-0.5 rounded bg-vault-850 border border-techCyan-400/40 text-techCyan-300">llm-d</span>
+              <span class="px-2 py-0.5 rounded bg-vault-850 border border-techCyan-400/40 text-techCyan-300">KServe</span>
+              <span class="px-2 py-0.5 rounded bg-vault-850 border border-techCyan-400/40 text-techCyan-300">Langfuse</span>
+            </div>
+          </div>
+          <div class="w-7 h-7 rounded-full bg-vault-900 border-2 border-techCyan-400 flex items-center justify-center font-mono text-xs text-techCyan-300 z-10 shadow-lg shadow-cyan-500/30">
+            V
+          </div>
+          <div class="md:w-1/2 md:pl-8">
+            <div class="p-4 rounded-xl bg-vault-850 border border-techCyan-500/30 font-mono text-xs text-parchment-dim">
+              <span class="text-techCyan-400 block text-[10px] mb-1">PRODUCTION AI STACK</span>
+              Distributed KV-Cache &bull; Continuous Batching &bull; Autoscaling Serving &bull; Full Request Tracing
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="artifacts" class="py-20 px-4 sm:px-6 max-w-5xl mx-auto border-t border-vault-700/60">
+      
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10">
+        <div>
+          <div class="archive-stamp mb-2">ENGINEERED SYSTEMS</div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-black text-parchment uppercase tracking-tight">
+            PRESERVED ARTIFACTS
+          </h2>
+          <p class="text-xs sm:text-sm text-parchment-dim font-mono mt-1">
+            Production systems, serving architectures, and fine-tuning pipelines.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- ARTIFACT 001: MedicAI -->
+        <div class="p-6 rounded-2xl bg-vault-850 archival-border hover:archival-border-highlight transition shadow-xl flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between text-[11px] font-mono mb-2 text-bronze-400">
+              <span>ARTIFACT 001</span>
+              <span class="text-parchment-dim">RAG &bull; CLINICAL AI</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-parchment group-hover:text-bronze-300 transition">
+              MedicAI &bull; Clinical Knowledge RAG
+            </h3>
+            <p class="text-xs font-mono text-techCyan-400 mt-0.5">Medical Information Access &amp; Multi-Agent Triage</p>
+            
+            <div class="mt-4 space-y-2 text-xs text-parchment-dim leading-relaxed">
+              <p><strong class="text-parchment">Problem:</strong> Clinical documentation suffers from diagnostic hallucinations and inability to resolve complex multi-hop anatomical dependencies.</p>
+              <p><strong class="text-parchment">Technology:</strong> Hybrid RAG, BM25, ChromaDB, Neo4j GraphRAG, LangGraph state machine, FastAPI.</p>
+              <p><strong class="text-parchment">Impact:</strong> Published in IEEE Xplore. Delivers autonomous triage workflows with verified knowledge graph constraints.</p>
+            </div>
+          </div>
+          <div class="mt-5 pt-4 border-t border-vault-700 flex items-center justify-between font-mono text-xs">
+            <span class="text-parchment-dim text-[11px]">Neo4j &bull; BM25 &bull; LangGraph</span>
+            <a href="https://ieeexplore.ieee.org/document/11188019" target="_blank" rel="noopener noreferrer" class="text-bronze-400 hover:text-bronze-300 hover:underline flex items-center gap-1 font-bold">
+              <span>IEEE Paper</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- ARTIFACT 002: GRPO Pipeline -->
+        <div class="p-6 rounded-2xl bg-vault-850 archival-border hover:archival-border-highlight transition shadow-xl flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between text-[11px] font-mono mb-2 text-bronze-400">
+              <span>ARTIFACT 002</span>
+              <span class="text-parchment-dim">ALIGNMENT &bull; RL</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-parchment group-hover:text-bronze-300 transition">
+              GRPO Reasoning Alignment Pipeline
+            </h3>
+            <p class="text-xs font-mono text-purple-400 mt-0.5">Critic-Free Policy Optimization for Reasoning</p>
+            
+            <div class="mt-4 space-y-2 text-xs text-parchment-dim leading-relaxed">
+              <p><strong class="text-parchment">Problem:</strong> Traditional PPO setups require heavy auxiliary critic models that exceed single-GPU memory limits during mathematical tuning.</p>
+              <p><strong class="text-parchment">Technology:</strong> Unsloth, TRL, GRPO, Hugging Face, DVC, MLflow.</p>
+              <p><strong class="text-parchment">Impact:</strong> End-to-end pipeline calculating group relative advantages for verified multi-step reasoning models.</p>
+            </div>
+          </div>
+          <div class="mt-5 pt-4 border-t border-vault-700 flex items-center justify-between font-mono text-xs">
+            <span class="text-parchment-dim text-[11px]">Unsloth &bull; TRL &bull; GRPO</span>
+            <a href="https://medium.com/@sowmithdurusoju/creating-reasoning-models-with-grpo-finetuning-20a36b0e57a9" target="_blank" rel="noopener noreferrer" class="text-purple-400 hover:text-purple-300 hover:underline flex items-center gap-1 font-bold">
+              <span>Read Guide</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- ARTIFACT 003: LLM Serving Infrastructure -->
+        <div class="p-6 rounded-2xl bg-vault-850 archival-border hover:archival-border-highlight transition shadow-xl flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between text-[11px] font-mono mb-2 text-bronze-400">
+              <span>ARTIFACT 003</span>
+              <span class="text-parchment-dim">SERVING &bull; HIGH THROUGHPUT</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-parchment group-hover:text-bronze-300 transition">
+              Production LLM Serving Infrastructure
+            </h3>
+            <p class="text-xs font-mono text-techBlue-400 mt-0.5">KServe &bull; KEDA &bull; vLLM &bull; Kubernetes</p>
+            
+            <div class="mt-4 space-y-2 text-xs text-parchment-dim leading-relaxed">
+              <p><strong class="text-parchment">Architecture:</strong> Kubernetes &rarr; KServe &rarr; KEDA &rarr; vLLM engine with continuous batching and PagedAttention.</p>
+              <p><strong class="text-parchment">Impact:</strong> Scalable model serving cluster autoscaling based on concurrency cues and KV-cache memory saturation.</p>
+            </div>
+          </div>
+          <div class="mt-5 pt-4 border-t border-vault-700 flex items-center justify-between font-mono text-xs">
+            <span class="text-parchment-dim text-[11px]">KServe &bull; KEDA &bull; vLLM</span>
+            <a href="https://medium.com/@sowmithdurusoju/serving-llms-at-scale-a-practical-guide-with-kserve-keda-vllm-kubernetes-e93ba6b1a65e" target="_blank" rel="noopener noreferrer" class="text-techBlue-400 hover:text-techBlue-300 hover:underline flex items-center gap-1 font-bold">
+              <span>Read Guide</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- ARTIFACT 004: llm-d Disaggregated Inference -->
+        <div class="p-6 rounded-2xl bg-vault-850 archival-border hover:archival-border-highlight transition shadow-xl flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between text-[11px] font-mono mb-2 text-bronze-400">
+              <span>ARTIFACT 004</span>
+              <span class="text-parchment-dim">DISTRIBUTED &bull; AI INFRASTRUCTURE</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-parchment group-hover:text-bronze-300 transition">
+              Disaggregated Inference (llm-d)
+            </h3>
+            <p class="text-xs font-mono text-techCyan-400 mt-0.5">Split Prefill &amp; Decode on Kubernetes</p>
+            
+            <div class="mt-4 space-y-2 text-xs text-parchment-dim leading-relaxed">
+              <p><strong class="text-parchment">Innovation:</strong> Decoupling compute-heavy prompt prefill stages from memory-bound token generation to remove head-of-line blocking.</p>
+              <p><strong class="text-parchment">Technology:</strong> Distributed KV-cache transfers, cache-aware routing, Kubernetes orchestration.</p>
+            </div>
+          </div>
+          <div class="mt-5 pt-4 border-t border-vault-700 flex items-center justify-between font-mono text-xs">
+            <span class="text-parchment-dim text-[11px]">llm-d &bull; KV-Cache Routing</span>
+            <a href="https://medium.com/@sowmithdurusoju/the-complete-guide-to-llm-d-distributed-llm-inference-on-kubernetes-0482035cc7a5" target="_blank" rel="noopener noreferrer" class="text-techCyan-400 hover:text-techCyan-300 hover:underline flex items-center gap-1 font-bold">
+              <span>Read Guide</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="techmap" class="py-20 px-4 sm:px-6 max-w-5xl mx-auto border-t border-vault-700/60">
+      
+      <div class="text-center max-w-xl mx-auto mb-12">
+        <div class="archive-stamp mb-2">TECHNICAL PROVINCES</div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-black text-parchment uppercase tracking-tight">
+          THE TECHNOLOGY MAP
+        </h2>
+        <p class="text-xs sm:text-sm text-parchment-dim font-mono mt-1">
+          Core proficiencies organized by systems layer.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 font-mono text-xs">
+
+        <!-- AI / ML -->
+        <div class="p-4 rounded-xl bg-vault-850 archival-border">
+          <div class="flex items-center gap-2 pb-2 mb-2 border-b border-vault-700 text-techBlue-400 font-bold">
+            <span class="w-2 h-2 rounded-full bg-techBlue-400"></span>
+            <span>AI / ML</span>
+          </div>
+          <ul class="space-y-1.5 text-parchment-dim">
+            <li>PyTorch</li>
+            <li>Hugging Face</li>
+            <li>scikit-learn</li>
+            <li>Transformers</li>
+          </ul>
+        </div>
+
+        <!-- LLMOps & Alignment -->
+        <div class="p-4 rounded-xl bg-vault-850 archival-border">
+          <div class="flex items-center gap-2 pb-2 mb-2 border-b border-vault-700 text-purple-400 font-bold">
+            <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+            <span>LLMOps &bull; Alignment</span>
+          </div>
+          <ul class="space-y-1.5 text-parchment-dim">
+            <li>GRPO Fine-Tuning</li>
+            <li>DPO / SFT</li>
+            <li>Hybrid RAG</li>
+            <li>LLM Evaluation</li>
+          </ul>
+        </div>
+
+        <!-- AI Infrastructure & Serving -->
+        <div class="p-4 rounded-xl bg-vault-850 archival-border">
+          <div class="flex items-center gap-2 pb-2 mb-2 border-b border-vault-700 text-techCyan-400 font-bold">
+            <span class="w-2 h-2 rounded-full bg-techCyan-400"></span>
+            <span>AI Infrastructure</span>
+          </div>
+          <ul class="space-y-1.5 text-parchment-dim">
+            <li>vLLM (PagedAttn)</li>
+            <li>SGLang</li>
+            <li>llm-d &bull; KServe</li>
+            <li>Kubernetes &bull; KEDA</li>
+          </ul>
+        </div>
+
+        <!-- Agentic & Data -->
+        <div class="p-4 rounded-xl bg-vault-850 archival-border">
+          <div class="flex items-center gap-2 pb-2 mb-2 border-b border-vault-700 text-emerald-400 font-bold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>Agents &bull; Graphs</span>
+          </div>
+          <ul class="space-y-1.5 text-parchment-dim">
+            <li>LangGraph</li>
+            <li>Model Context Protocol (MCP)</li>
+            <li>Neo4j GraphRAG</li>
+            <li>ChromaDB &bull; Qdrant</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="forge" class="py-20 px-4 sm:px-6 max-w-5xl mx-auto border-t border-vault-700/60">
+      
+      <div class="text-center max-w-xl mx-auto mb-12">
+        <div class="archive-stamp mb-2">SYSTEMS FOUNDRY</div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-black text-parchment uppercase tracking-tight">
+          THE ENGINEERING FORGE
+        </h2>
+        <p class="text-xs sm:text-sm text-parchment-dim font-mono mt-1">
+          An uninterrupted 9-stage AI production lifecycle. Click any stage to inspect gates.
+        </p>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-vault-850 archival-border shadow-xl">
+        <div class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2 text-center font-mono text-xs" id="forgePipelineButtons">
+          <button onclick="inspectForgeStage(0)" class="stage-btn p-2 rounded-lg border border-bronze-400 bg-vault-900 text-bronze-300">
+            <div class="text-[9px] text-parchment-dim">01</div>
+            <div class="font-bold">IDEA</div>
+          </button>
+          <button onclick="inspectForgeStage(1)" class="stage-btn p-2 rounded-lg border border-vault-700 bg-vault-900 text-parchment-dim">
+            <div class="text-[9px] text-parchment-dim">02</div>
+            <div class="font-bold">CODE</div>
+          </button>
+          <button onclick="inspectForgeStage(2)" class="stage-btn p-2 rounded-lg border border-vault-700 bg-vault-900 text-parchment-dim">
+            <div class="text-[9px] text-parchment-dim">03</div>
+            <div class="font-bold">DATA</div>
+          </button>
+          <button onclick="inspectForgeStage(3)" class="stage-btn p-2 rounded-lg border border-vault-700 bg-vault-900 text-parchment-dim">
+            <div class="text-[9px] text-parchment-dim">04</div>
+            <div class="font-bold">MODEL</div>
+          </button>
+          <button onclick="inspectForgeStage(4)" class="stage-btn p-2 rounded-lg border border-vault-700 bg-vault-900 text-parchment-dim">
+            <div class="text-[9px] text-parchment-dim">05</div>
+            <div class="font-bold">EVAL</div>
+          </button>
+          <button onclick="inspectForgeStage(5)" class="stage-btn p-2 rounded-lg border border-vault-700 bg-vault-900 text-parchment-dim">
+            <div class="text-[9px] text-parchment-dim">06</div>
+            <div class="font-bold">CI/CD</div>
+          </button>
+          <button onclick="inspectForgeStage(6)" class="stage-btn p-2 rounded-lg border border-vault-700 bg-vault-900 text-parchment-dim">
+            <div class="text-[9px] text-parchment-dim">07</div>
+            <div class="font-bold">SERVING</div>
+          </button>
+          <button onclick="inspectForgeStage(7)" class="stage-btn p-2 rounded-lg border border-vault-700 bg-vault-900 text-parchment-dim">
+            <div class="text-[9px] text-parchment-dim">08</div>
+            <div class="font-bold">OBSERVE</div>
+          </button>
+          <button onclick="inspectForgeStage(8)" class="stage-btn p-2 rounded-lg border border-vault-700 bg-vault-900 text-parchment-dim col-span-3 sm:col-span-1">
+            <div class="text-[9px] text-parchment-dim">09</div>
+            <div class="font-bold text-techCyan-300">PROD</div>
+          </button>
+        </div>
+
+        <div id="forgeDetailPanel" class="mt-6 p-5 rounded-xl bg-vault-900 border border-vault-700 text-left font-mono">
+          <div class="flex items-center justify-between mb-2 text-xs">
+            <span id="forgeStageTitle" class="text-bronze-400 font-bold uppercase">STAGE 01: SYSTEM FORMULATION (IDEA)</span>
+            <span id="forgeStageEra" class="text-parchment-dim text-[11px]">PHASE: ARCHITECTURAL INTENT</span>
+          </div>
+          <p id="forgeStageDesc" class="text-xs text-parchment-200 leading-relaxed">
+            Framing technical constraints, estimating token bandwidth, assessing GPU memory budgets, and formulating serving requirements.
+          </p>
+          <div class="mt-3 pt-3 border-t border-vault-800 text-xs">
+            <span class="text-parchment-dim">Tools: </span>
+            <span id="forgeStageTools" class="text-techCyan-300">Architecture Specs &bull; SLA Formulations &bull; GPU Memory Calculators</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="research" class="py-20 px-4 sm:px-6 max-w-5xl mx-auto border-t border-vault-700/60">
+      
+      <div class="text-center max-w-xl mx-auto mb-10">
+        <div class="archive-stamp mb-2">SCHOLARLY PUBLICATION</div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-black text-parchment uppercase tracking-tight">
+          THE RESEARCH ARCHIVE
+        </h2>
+        <p class="text-xs sm:text-sm text-parchment-dim font-mono mt-1">
+          Peer-reviewed research published in IEEE Xplore.
+        </p>
+      </div>
+
+      <div class="p-6 sm:p-8 rounded-2xl bg-vault-850 archival-border max-w-3xl mx-auto shadow-xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-vault-700 gap-2">
+          <div>
+            <span class="text-[11px] font-mono text-bronze-400 uppercase">PEER-REVIEWED CONFERENCE PAPER</span>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-parchment mt-0.5">
+              MedicAI: AI-Powered System for Enhanced Medical Information Access
+            </h3>
+          </div>
+          <div class="font-mono text-xs text-parchment-dim sm:text-right">
+            <div>IEEE XPLORE</div>
+            <div>STATUS: PUBLISHED</div>
+          </div>
+        </div>
+
+        <p class="py-4 text-xs sm:text-sm text-parchment-dim leading-relaxed font-sans">
+          Addressed critical hallucination rates in generative health applications by proposing a hybrid retrieval architecture unifying lexical sparse indices (BM25) with dense vector embeddings and a structured Neo4j knowledge graph. Includes multi-agent triage workflows driven by LangGraph state machines.
+        </p>
+
+        <div class="pt-3 border-t border-vault-700 flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
+          <div class="flex gap-2">
+            <span class="px-2 py-0.5 rounded bg-vault-900 border border-vault-700 text-bronze-300">GraphRAG</span>
+            <span class="px-2 py-0.5 rounded bg-vault-900 border border-vault-700 text-techCyan-300">LangGraph</span>
+          </div>
+          <a href="https://ieeexplore.ieee.org/document/11188019" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded bg-bronze-500 hover:bg-bronze-400 text-vault-950 font-serif font-bold text-xs transition inline-flex items-center gap-1.5">
+            <span>READ ON IEEE XPLORE</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="certifications" class="py-20 px-4 sm:px-6 max-w-5xl mx-auto border-t border-vault-700/60">
+      
+      <div class="text-center max-w-xl mx-auto mb-10">
+        <div class="archive-stamp mb-2">VERIFIED CREDENTIALS</div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-black text-parchment uppercase tracking-tight">
+          THE CERTIFICATION ARCHIVE
+        </h2>
+        <p class="text-xs sm:text-sm text-parchment-dim font-mono mt-1">
+          Cryptographically authenticated credentials from official issuing bodies.
+        </p>
+      </div>
+
+      <div class="max-w-2xl mx-auto">
+        <div class="p-6 rounded-2xl bg-vault-850 archival-border-highlight text-xs font-mono shadow-xl relative overflow-hidden">
+          <div class="flex justify-between items-center text-techBlue-400 mb-3 border-b border-vault-700 pb-2">
+            <span class="flex items-center gap-1.5 font-bold">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              MICROSOFT CERTIFIED
+            </span>
+            <span class="text-[10px] text-parchment-dim">OFFICIAL CREDENTIAL</span>
+          </div>
+          <h3 class="font-serif text-lg font-bold text-parchment mb-1">
+            Microsoft Certified: Azure Data Scientist Associate (DP-100)
+          </h3>
+          <p class="text-[11px] text-parchment-dim mb-3">Credential ID: 5e15c9508f98b77a</p>
+          <p class="text-parchment-dim font-sans text-xs leading-relaxed mb-4">
+            Validated expertise in implementing and running machine learning workloads on Azure, fine-tuning foundation models, experiment tracking, and deploying production endpoints.
+          </p>
+          <div class="pt-3 border-t border-vault-800 flex items-center justify-between">
+            <span class="text-emerald-400 text-[11px]">&check; Verified on Microsoft Learn</span>
+            <a href="https://learn.microsoft.com/en-us/users/sowmithdurusoju-4791/credentials/5e15c9508f98b77a?ref=https%3A%2F%2Fwww.linkedin.com%2F" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded bg-techBlue-600 hover:bg-techBlue-500 text-white font-bold transition flex items-center gap-1.5">
+              <span>View Credential</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="current-era" class="py-20 px-4 sm:px-6 max-w-5xl mx-auto border-t border-vault-700/60">
+      
+      <div class="p-8 sm:p-10 rounded-3xl bg-vault-850 archival-border shadow-xl">
+        <div class="text-xs font-mono text-bronze-400 tracking-wider uppercase mb-1">CURRENT ERA &bull; PRESENT</div>
+        <h2 class="font-serif text-2xl sm:text-4xl font-black text-parchment">
+          ASSOCIATE ENGINEER @ OPENTEXT
+        </h2>
+
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm font-mono text-techCyan-400 mt-2 mb-6">
+          <span>AI/ML</span>
+          <span class="text-bronze-500">&bull;</span>
+          <span>MLOps</span>
+          <span class="text-bronze-500">&bull;</span>
+          <span>LLMOps</span>
+          <span class="text-bronze-500">&bull;</span>
+          <span>AI Infrastructure</span>
+          <span class="text-parchment-dim">&bull; Bengaluru, India</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
+          <div class="p-3.5 rounded-xl bg-vault-900 border border-vault-700">
+            <span class="text-techCyan-400 font-bold block mb-1">Production AI &amp; RAG</span>
+            <span class="text-parchment-dim">Enterprise deployment of reliable LLM applications with strict latency bounds and knowledge graphs.</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-vault-900 border border-vault-700">
+            <span class="text-techCyan-400 font-bold block mb-1">High-Throughput Inference</span>
+            <span class="text-parchment-dim">Continuous batching, vLLM engine optimization, and multi-GPU cluster throughput.</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-vault-900 border border-vault-700">
+            <span class="text-techCyan-400 font-bold block mb-1">AI Infrastructure</span>
+            <span class="text-parchment-dim">Kubernetes, Docker containers, KEDA autoscaling triggers, and Langfuse tracing.</span>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-vault-700 flex justify-between items-center">
+          <span class="text-xs font-mono text-parchment-dim">Translating AI advances into scalable enterprise infrastructure.</span>
+          <a href="https://www.linkedin.com/in/sowmith-durusoju-50487b227/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-techBlue-600 hover:bg-techBlue-500 text-white font-mono text-xs font-bold transition flex items-center gap-1.5">
+            <span>LinkedIn Profile</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="writings" class="py-20 px-4 sm:px-6 max-w-5xl mx-auto border-t border-vault-700/60">
+      
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10">
+        <div>
+          <div class="archive-stamp mb-2">TECHNICAL TREATISES</div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-black text-parchment uppercase tracking-tight">
+            MEDIUM PUBLICATIONS
+          </h2>
+          <p class="text-xs sm:text-sm text-parchment-dim font-mono mt-1">
+            Technical guides and architecture deep dives on LLMOps, alignment, and serving.
+          </p>
+        </div>
+        <a href="https://medium.com/@sowmithdurusoju" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg bg-vault-850 border border-vault-700 text-emerald-400 font-mono text-xs hover:border-emerald-400 transition flex items-center gap-1.5 mt-3 sm:mt-0">
+          <span>medium.com/@sowmithdurusoju</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <!-- Article 1: GRPO Fine-Tuning -->
+        <div class="p-5 rounded-xl bg-vault-850 archival-border hover:archival-border-highlight transition shadow-lg flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between text-[11px] font-mono text-purple-400 mb-1.5">
+              <span>REASONING ALIGNMENT</span>
+              <span>GRPO &bull; UNSLOTH</span>
+            </div>
+            <h3 class="font-serif text-base font-bold text-parchment mb-2 group-hover:text-purple-300 transition">
+              Creating Reasoning Models with GRPO Fine-Tuning
+            </h3>
+            <p class="text-xs text-parchment-dim leading-relaxed font-sans">
+              A comprehensive technical guide to Group Relative Policy Optimization (GRPO): training deep reasoning models without requiring separate critic networks, utilizing Unsloth, rule-based reward verification, and efficient GPU memory allocation.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-vault-700 flex items-center justify-between font-mono text-xs">
+            <span class="text-parchment-dim text-[11px]">GRPO &bull; TRL</span>
+            <a href="https://medium.com/@sowmithdurusoju/creating-reasoning-models-with-grpo-finetuning-20a36b0e57a9" target="_blank" rel="noopener noreferrer" class="text-purple-400 hover:underline flex items-center gap-1 font-bold">
+              <span>Read on Medium</span>
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Article 2: Serving LLMs at Scale -->
+        <div class="p-5 rounded-xl bg-vault-850 archival-border hover:archival-border-highlight transition shadow-lg flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between text-[11px] font-mono text-emerald-400 mb-1.5">
+              <span>SERVING ARCHITECTURE</span>
+              <span>KSERVE &bull; VLLM</span>
+            </div>
+            <h3 class="font-serif text-base font-bold text-parchment mb-2 group-hover:text-emerald-300 transition">
+              Serving LLMs at Scale: A Practical Guide with KServe, KEDA, vLLM &amp; Kubernetes
+            </h3>
+            <p class="text-xs text-parchment-dim leading-relaxed font-sans">
+              Practical blueprint detailing enterprise inference deployment: configuring vLLM engines, continuous batching, PagedAttention memory management, and scaling model pods with KEDA concurrency metrics on Kubernetes.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-vault-700 flex items-center justify-between font-mono text-xs">
+            <span class="text-parchment-dim text-[11px]">vLLM &bull; KEDA</span>
+            <a href="https://medium.com/@sowmithdurusoju/serving-llms-at-scale-a-practical-guide-with-kserve-keda-vllm-kubernetes-e93ba6b1a65e" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline flex items-center gap-1 font-bold">
+              <span>Read on Medium</span>
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Article 3: Guide to LLM Inference -->
+        <div class="p-5 rounded-xl bg-vault-850 archival-border hover:archival-border-highlight transition shadow-lg flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between text-[11px] font-mono text-techBlue-400 mb-1.5">
+              <span>INFERENCE ENGINES</span>
+              <span>VLLM &bull; SGLANG</span>
+            </div>
+            <h3 class="font-serif text-base font-bold text-parchment mb-2 group-hover:text-techBlue-300 transition">
+              The Complete Guide to LLM Inference: Transformers, vLLM &amp; SGLang
+            </h3>
+            <p class="text-xs text-parchment-dim leading-relaxed font-sans">
+              A comprehensive technical dissection comparing raw PyTorch Transformers against high-performance inference engines: PagedAttention, KV-cache sharing, prefix caching, and RadixAttention speedups in SGLang.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-vault-700 flex items-center justify-between font-mono text-xs">
+            <span class="text-parchment-dim text-[11px]">Transformers &bull; SGLang</span>
+            <a href="https://medium.com/@sowmithdurusoju/the-complete-guide-to-llm-inference-transformers-vllm-sglang-d88aa7ebb00e" target="_blank" rel="noopener noreferrer" class="text-techBlue-400 hover:underline flex items-center gap-1 font-bold">
+              <span>Read on Medium</span>
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Article 4: Guide to llm-d -->
+        <div class="p-5 rounded-xl bg-vault-850 archival-border hover:archival-border-highlight transition shadow-lg flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between text-[11px] font-mono text-techCyan-400 mb-1.5">
+              <span>DISTRIBUTED INFERENCE</span>
+              <span>LLM-D &bull; K8S</span>
+            </div>
+            <h3 class="font-serif text-base font-bold text-parchment mb-2 group-hover:text-techCyan-300 transition">
+              The Complete Guide to llm-d: Distributed LLM Inference on Kubernetes
+            </h3>
+            <p class="text-xs text-parchment-dim leading-relaxed font-sans">
+              Architectural investigation into physical prefill and decode decoupling: cache-aware routing, distributed KV-cache transfers across nodes, and resolving GPU bottlenecks during enterprise inference.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-vault-700 flex items-center justify-between font-mono text-xs">
+            <span class="text-parchment-dim text-[11px]">llm-d &bull; KV Routing</span>
+            <a href="https://medium.com/@sowmithdurusoju/the-complete-guide-to-llm-d-distributed-llm-inference-on-kubernetes-0482035cc7a5" target="_blank" rel="noopener noreferrer" class="text-techCyan-400 hover:underline flex items-center gap-1 font-bold">
+              <span>Read on Medium</span>
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="contact" class="py-20 px-4 sm:px-6 max-w-4xl mx-auto border-t border-vault-700/60 text-center">
+      
+      <div class="archive-stamp mb-2">COMMUNICATION DISPATCH</div>
+      <h2 class="font-serif text-3xl sm:text-4xl font-black text-parchment uppercase tracking-tight">
+        GET IN TOUCH
+      </h2>
+      <p class="text-xs sm:text-sm text-parchment-dim font-mono mt-1 mb-8">
+        Interested in production AI systems, LLMOps, or scalable inference? Let's talk.
+      </p>
+
+      <div class="p-6 sm:p-8 rounded-3xl bg-vault-850 archival-border shadow-xl text-left">
+        
+        <!-- Contact Information Cards (Including Mobile & Gmail Placeholders) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 font-mono text-xs mb-8">
+          
+          <!-- Gmail Placeholder -->
+          <a href="mailto:sowmithdurusoju.work@gmail.com" class="p-3.5 rounded-xl bg-vault-900 border border-vault-700 hover:border-bronze-400 text-parchment transition flex items-center gap-2.5">
+            <i data-lucide="mail" class="w-4 h-4 text-bronze-400"></i>
+            <div class="truncate">
+              <div class="font-bold text-[11px]">Gmail</div>
+              <!-- Placeholder: Replace with your actual email address -->
+              <div class="text-[10px] text-parchment-dim truncate">sowmithdurusoju.work@gmail.com</div>
+            </div>
+          </a>
+
+          <!-- Mobile Phone Placeholder -->
+          <a href="tel:+919876543210" class="p-3.5 rounded-xl bg-vault-900 border border-vault-700 hover:border-bronze-400 text-parchment transition flex items-center gap-2.5">
+            <i data-lucide="phone" class="w-4 h-4 text-techCyan-400"></i>
+            <div>
+              <div class="font-bold text-[11px]">Mobile</div>
+              <!-- Placeholder: Replace with your actual phone number -->
+              <div class="text-[10px] text-parchment-dim">+91 98765 43210</div>
+            </div>
+          </a>
+
+          <!-- LinkedIn -->
+          <a href="https://www.linkedin.com/in/sowmith-durusoju-50487b227/" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-vault-900 border border-vault-700 hover:border-bronze-400 text-parchment transition flex items-center gap-2.5">
+            <i data-lucide="linkedin" class="w-4 h-4 text-techBlue-400"></i>
+            <div>
+              <div class="font-bold text-[11px]">LinkedIn</div>
+              <div class="text-[10px] text-parchment-dim">sowmith-durusoju</div>
+            </div>
+          </a>
+
+          <!-- Medium -->
+          <a href="https://medium.com/@sowmithdurusoju" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-vault-900 border border-vault-700 hover:border-bronze-400 text-parchment transition flex items-center gap-2.5">
+            <i data-lucide="book-open" class="w-4 h-4 text-emerald-400"></i>
+            <div>
+              <div class="font-bold text-[11px]">Medium</div>
+              <div class="text-[10px] text-parchment-dim">@sowmithdurusoju</div>
+            </div>
+          </a>
+
+        </div>
+
+        <!-- In-Page Direct Transmission Form -->
+        <form id="archiveContactForm" onsubmit="handleArchiveDispatch(event)" class="space-y-3 font-mono text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="contact-name" class="block text-parchment-dim mb-1">Your Name</label>
+              <input type="text" id="contact-name" required placeholder="Name" class="w-full px-3.5 py-2 rounded-lg bg-vault-900 border border-vault-700 text-parchment focus:outline-none focus:border-bronze-400 transition">
+            </div>
+            <div>
+              <label for="contact-email" class="block text-parchment-dim mb-1">Your Email</label>
+              <input type="email" id="contact-email" required placeholder="name@domain.com" class="w-full px-3.5 py-2 rounded-lg bg-vault-900 border border-vault-700 text-parchment focus:outline-none focus:border-bronze-400 transition">
+            </div>
+          </div>
+          <div>
+            <label for="contact-message" class="block text-parchment-dim mb-1">Message</label>
+            <textarea id="contact-message" rows="3" required placeholder="System consultation, opportunity, or architectural inquiry..." class="w-full px-3.5 py-2 rounded-lg bg-vault-900 border border-vault-700 text-parchment focus:outline-none focus:border-bronze-400 transition"></textarea>
+          </div>
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
+            <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-bronze-500 hover:bg-bronze-400 text-vault-950 font-serif font-bold tracking-wider uppercase transition">
+              SEND MESSAGE
+            </button>
+            <span class="text-[10px] text-parchment-dim">Direct Dispatch to Sowmith Durusoju &bull; Bengaluru</span>
+          </div>
+        </form>
+
+        <div id="archiveToast" class="hidden mt-3 p-2.5 rounded-lg bg-emerald-950/80 border border-emerald-500 text-emerald-300 font-mono text-xs text-center">
+          &check; Transmission sent successfully!
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="py-6 bg-vault-950 border-t border-vault-700/60 text-center font-mono text-xs text-parchment-dim relative z-10">
+    <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div>
+        &copy; 2026 Sowmith Durusoju &bull; Associate Engineer @ OpenText
+      </div>
+      <div class="flex items-center gap-3 text-xs">
+        <a href="https://www.linkedin.com/in/sowmith-durusoju-50487b227/" target="_blank" rel="noopener noreferrer" class="hover:text-parchment">LinkedIn</a>
+        <span>&bull;</span>
+        <a href="https://medium.com/@sowmithdurusoju" target="_blank" rel="noopener noreferrer" class="hover:text-parchment">Medium</a>
+        <span>&bull;</span>
+        <a href="https://ieeexplore.ieee.org/document/11188019" target="_blank" rel="noopener noreferrer" class="hover:text-parchment">IEEE Xplore</a>
+        <span>&bull;</span>
+        <a href="#hero" class="hover:text-bronze-300">Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // The Engineering Forge Interactive Stages Data
+    const forgeStages = [
+      {
+        title: "STAGE 01: SYSTEM FORMULATION (IDEA)",
+        era: "PHASE: ARCHITECTURAL INTENT",
+        desc: "Framing technical constraints, estimating token bandwidth, assessing memory footprints, and choosing between parameter-efficient fine-tuning, deterministic graphs, or retrieval-augmented generation.",
+        tools: "System Diagrams • SLA Formulations • GPU Memory Calculators"
+      },
+      {
+        title: "STAGE 02: CODEBASE CRAFTING (CODE)",
+        era: "PHASE: HIGH-PERFORMANCE IMPLEMENTATION",
+        desc: "Writing modular, test-driven Python, PyTorch kernels, asynchronous FastAPI routers, and LangGraph state machines with strict typing and reproducible contracts.",
+        tools: "Python • PyTorch • LangGraph • FastAPI • Git Versioning"
+      },
+      {
+        title: "STAGE 03: DATA CURATION & CHUNKING (DATA)",
+        era: "PHASE: CORPUS REFINEMENT",
+        desc: "Synthesizing token datasets, cleaning clinical taxonomies, deduplicating corpora with MinHash, and generating dense embeddings alongside Neo4j entity-relation triples.",
+        tools: "DVC • ChromaDB • Neo4j Cypher • Hugging Face Datasets"
+      },
+      {
+        title: "STAGE 04: MODEL ADAPTATION & TUNING (MODEL)",
+        era: "PHASE: WEIGHT SPECIALIZATION",
+        desc: "Executing Group Relative Policy Optimization (GRPO) for reasoning alignment or LoRA/QLoRA parameter-efficient instruction tuning with Unsloth kernels.",
+        tools: "Unsloth • TRL • GRPO • DeepSpeed • CUDA Kernels"
+      },
+      {
+        title: "STAGE 05: BENCHMARK & EVALUATION GATES (EVAL)",
+        era: "PHASE: REASONING VERIFICATION",
+        desc: "Automated scoring against mathematical ground-truth, format adherence rewards, toxicity checks, and multi-hop reasoning benchmarks to prevent regression.",
+        tools: "Custom Reward Functions • Evaluation Harness • MLflow"
+      },
+      {
+        title: "STAGE 06: CONTINUOUS DELIVERY FABRIC (CI/CD)",
+        era: "PHASE: AUTOMATED INTEGRATION",
+        desc: "Packaging containerized model endpoints into standardized OCI images, testing integration gates, and pushing manifests across automated deployment pipelines.",
+        tools: "GitLab CI • Docker • Helm • Artifact Registries"
+      },
+      {
+        title: "STAGE 07: DISTRIBUTED HIGH-THROUGHPUT SERVING (SERVING)",
+        era: "PHASE: LOW-LATENCY RUNTIME",
+        desc: "Deploying models onto Kubernetes with vLLM and SGLang. Leveraging PagedAttention, KV-cache sharing, continuous batching, and KEDA autoscaling triggers.",
+        tools: "vLLM • KServe • KEDA • Kubernetes • llm-d Routing"
+      },
+      {
+        title: "STAGE 08: TELEMETRY & OBSERVABILITY (OBSERVE)",
+        era: "PHASE: RUNTIME AUDITING",
+        desc: "Tracking live inference requests, token latency (TTFT and TPOT), tracing agentic tool calls with Langfuse, and auditing model spend in enterprise production.",
+        tools: "Langfuse • Prometheus • Grafana • MLflow Tracking"
+      },
+      {
+        title: "STAGE 09: MISSION-CRITICAL OPERATION (PRODUCTION)",
+        era: "PHASE: 99.98% SLA RESILIENCE",
+        desc: "Continuous autonomous operation of multi-agent and clinical systems in production, serving enterprise queries with guaranteed reliability.",
+        tools: "Autonomous Recovery • Guardrails • Continuous Evaluation"
+      }
+    ];
+
+    function inspectForgeStage(index) {
+      const stage = forgeStages[index];
+      if (!stage) return;
+
+      document.getElementById('forgeStageTitle').innerText = stage.title;
+      document.getElementById('forgeStageEra').innerText = stage.era;
+      document.getElementById('forgeStageDesc').innerText = stage.desc;
+      document.getElementById('forgeStageTools').innerText = stage.tools;
+
+      const buttons = document.querySelectorAll('#forgePipelineButtons button');
+      buttons.forEach((btn, i) => {
+        if (i === index) {
+          btn.className = "stage-btn p-2 rounded-lg border border-bronze-400 bg-vault-900 text-bronze-300 shadow-md";
+        } else {
+          btn.className = "stage-btn p-2 rounded-lg border border-vault-700 bg-vault-900 text-parchment-dim";
+        }
+      });
+    }
+
+    function handleArchiveDispatch(e) {
+      e.preventDefault();
+      const toast = document.getElementById('archiveToast');
+      const form = document.getElementById('archiveContactForm');
+      if (toast && form) {
+        toast.classList.remove('hidden');
+        form.reset();
+        setTimeout(() => toast.classList.add('hidden'), 4000);
+      }
+    }
+  </script>
+</body>
+</html>
